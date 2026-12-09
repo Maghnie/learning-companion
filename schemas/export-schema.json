@@ -1,0 +1,145 @@
+{
+  "version": "2.0.0",
+  "description": "Allowlist manifest for Brilliant (unaffiliated) personal data export.",
+  "_audit_notes": {
+    "excluded_files": [
+      {
+        "pattern": "stg_events__*",
+        "except": [
+          "stg_events__student_action.json"
+        ],
+        "reason": "Raw telemetry; only student_action contains rich learning context."
+      },
+      {
+        "pattern": "account_*",
+        "reason": "PII — email, primary flags."
+      },
+      {
+        "pattern": "analytics_*",
+        "reason": "Marketing tracking."
+      },
+      "auth_user.json",
+      "socialaccount_socialaccount.json",
+      "data_portal_personaldataexport.json",
+      "lifecycle_userlifecycle.json",
+      "payments_userlocation.json",
+      "profile_profile.json",
+      "profile_studentprofile.json",
+      "profile_streakrecord.json",
+      "leagues_leaguecompetitor.json",
+      "session_sessionrecording.json",
+      "utils_useragententry.json",
+      "content_access_contentmeteringquota.json",
+      {
+        "pattern": "stats_userprobleminteraction.json",
+        "reason": "Dropped: duplicates answered_solvable events (90% overlap, same time span, 99.3% agreement on correctness) and adds no history."
+      },
+      "categories_categoryuserstate.json",
+      "categories_categoryuserpin.json",
+      "courses_courseuserrecommendationtoday.json",
+      "rux_servedrux.json"
+    ],
+    "notes": [
+      "The excluded_files list is purely informational — the parser only uses the 'files' key.",
+      "user_id is never kept; it is pseudonymized client-side.",
+      "'student_action_id' (stg_events__student_action) is an opaque row identifier, not PII — allowlisted solely so toGraph.ts can key StudentActionEvent nodes on a stable natural id instead of its position in the file, which can change between two exports.",
+      "finished_chapter events mark the chapters (Brilliant's levels) the learner finished.",
+      "courses_lessonuserstate and practice_practiceuserstate declare allowed_nested for progress_data.problems array projections.",
+      "course_version_upgrade in stg_events__student_action is allowed_actions bridge input only; it is not emitted as a StudentActionEvent node.",
+      "Accuracy comes from answered_solvable events only."
+    ]
+  },
+  "files": {
+    "courses_courseuserstate.json": {
+      "allowed_columns": [
+        "course_info_id",
+        "course_version_id",
+        "percent_complete",
+        "started_ts",
+        "last_active_ts"
+      ]
+    },
+    "courses_courseuserrecommendation.json": {
+      "allowed_columns": [
+        "course_info_id",
+        "course_slug",
+        "course_name"
+      ]
+    },
+    "courses_courseuserrecommendationfallback.json": {
+      "allowed_columns": [
+        "course_info_id",
+        "course_slug",
+        "course_name"
+      ]
+    },
+    "courses_lessonuserstate.json": {
+      "allowed_columns": [
+        "lesson_info_id",
+        "lesson_version_id",
+        "blocks_completed",
+        "blocks_total",
+        "completed_ts",
+        "started_ts",
+        "last_active_ts",
+        "node_completed_ts"
+      ],
+      "allowed_nested": {
+        "progress_data.problems": [
+          "asset_id",
+          "problem_name",
+          "state",
+          "viewed_solution"
+        ]
+      }
+    },
+    "practice_practiceuserstate.json": {
+      "allowed_columns": [
+        "practice_set_id",
+        "problems_completed",
+        "problems_total",
+        "best_score",
+        "completed_ts",
+        "started_ts",
+        "last_active_ts"
+      ],
+      "allowed_nested": {
+        "progress_data.problems": [
+          "asset_id",
+          "problem_name",
+          "state",
+          "viewed_solution"
+        ]
+      }
+    },
+    "stg_events__student_action.json": {
+      "allowed_actions": [
+        "started_course",
+        "started_chapter",
+        "finished_chapter",
+        "started_lesson",
+        "finished_lesson",
+        "started_practice",
+        "finished_practice",
+        "answered_solvable",
+        "course_version_upgrade"
+      ],
+      "allowed_columns": [
+        "student_action_id",
+        "action",
+        "course_id",
+        "course_name",
+        "course_slug",
+        "chapter_slug",
+        "content_slug",
+        "content_type",
+        "answer_was_correct",
+        "created_at",
+        "problem_name",
+        "learning_experience",
+        "tries_made"
+      ],
+      "notes": "Only rows matching allowed_actions are retained. All PII/telemetry columns are dropped. `student_action_id` is allowlisted as an opaque internal identifier, not PII; used as this node's stable natural key. `course_version_upgrade` is used for course bridge mapping and is not emitted as a node."
+    }
+  }
+}

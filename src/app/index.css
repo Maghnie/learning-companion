@@ -1,0 +1,413 @@
+/* SPDX-FileCopyrightText: 2026 Marwa Maghnie contact@maghnie.com */
+/* SPDX-License-Identifier: MIT */
+
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* The keyboard focus ring. Its gap takes the background's colour: add a
+   focus-visible:ring-offset-* where the background is not the page's. */
+@utility focus-ring {
+	@apply focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2;
+}
+
+/*
+  Lexend's variable font from the Lexend project (OFL, see
+  assets/fonts/Lexend-OFL.txt). Unlike the Google Fonts build it has the
+  HEXP (horizontal expansion, 0-100) axis next to wght.
+*/
+@font-face {
+	font-family: "Lexend";
+	src: url("../assets/fonts/Lexend-VF.ttf") format("truetype");
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+/*
+  The palette is sampled from the coloured-pencil drawings the sketch assets
+  come from (assets/sketch/README.md): sketchbook paper and graphite for the
+  surfaces and text, the tree's teal leaves as primary, and the balloon's magenta "+ - x ="
+  band as accent. The balloon's green numbers and orange shapes give
+  success and warning. `.dark` below redefines them.
+  Every text colour is at least 5:1 on every surface, in both themes.
+*/
+@theme {
+	/* Primary: leaf teal */
+	--color-primary: #2a6766;
+	--color-primary-hover: #1e5150;
+	--color-primary-light: #dcebe7;
+	--color-primary-dark: #173f3f;
+	/* Accent: balloon magenta */
+	--color-accent: #a8326a;
+	--color-accent-hover: #8b2757;
+	--color-accent-light: #f8e2ec;
+	/* Surface: sketchbook paper */
+	--color-surface: #fbf8f2;
+	--color-surface-muted: #f5f1e8;
+	--color-surface-card: #fffdf8;
+	/* Dashboard sections: a touch brighter than the page, for contrast. */
+	--color-surface-raised: #fffdf9;
+	--color-surface-border: #d8cfbf;
+	/* The desk the sketchbook lies on, under the footer. */
+	--color-desk: #eae3d5;
+	/* Text: graphite */
+	--color-text-primary: #2b2723;
+	--color-text-secondary: #554d45;
+	--color-text-muted: #6b6258;
+	--color-text-inverted: #fffdf8;
+	/* Status */
+	--color-status-success: #1f7350;
+	--color-status-warning: #94500b;
+	--color-status-error: #ad2b22;
+	/* The Home questions' speech bubbles: the card's paper with a faint wash
+	   of the balloon's magenta, and a border leaning the same way. */
+	--color-surface-bubble: color-mix(
+		in srgb,
+		var(--color-accent-light) 55%,
+		var(--color-surface-card)
+	);
+	--color-surface-bubble-border: color-mix(
+		in srgb,
+		var(--color-accent) 22%,
+		var(--color-surface-border)
+	);
+
+	--font-sans:
+		"Lexend", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+		sans-serif;
+
+	/* Paper cut with scissors, not a pill: small, slightly uneven-feeling radii. */
+	--radius-card: 0.375rem;
+	--radius-button: 0.375rem;
+
+	/* Warm graphite shadows, like a sheet lifted off the sketchbook page. */
+	--shadow-sm:
+		0 1px 0 0 rgb(43 39 35 / 0.05), 0 1px 3px -1px rgb(43 39 35 / 0.1);
+	--shadow-card:
+		0 1px 0 0 rgb(43 39 35 / 0.05), 0 6px 14px -8px rgb(43 39 35 / 0.28);
+}
+
+:root {
+	color-scheme: light;
+
+	/* Highlighter: a marker pen's yellow, used translucent */
+	--marker: 255 211 77;
+
+	/* Charts (hex, used directly in SVG). The ramp is one hue (leaf teal)
+	   with a light end >= 2:1 against the card; the diverging poles are the
+	   balloon's orange and the leaves' teal with a paper-grey middle. */
+	--chart-empty: #ddd3c1;
+	--chart-grid: #ddd5c7;
+	--chart-line: #2a6766;
+	--chart-seq-1: #7fb5ae;
+	--chart-seq-2: #4f948d;
+	--chart-seq-3: #2a6766;
+	--chart-seq-4: #173f3f;
+	--chart-below-2: #c8661a;
+	--chart-below-1: #efbf8f;
+	--chart-neutral: #b3ab9d;
+	--chart-dot: #5f584d;
+	--chart-above-1: #a3cbc5;
+	--chart-above-2: #2f7f7a;
+
+	/* The drawn pencil textures; see the .sketch-* classes below. */
+	--paper-grain: url("../assets/sketch/paper-grain.webp");
+	--paper-grain-size: 200px;
+	--sketch-ink-opacity: 1;
+}
+
+/* Dark: the same sketchbook by lamplight, a warm graphite page. */
+.dark {
+	color-scheme: dark;
+
+	/* Primary */
+	--color-primary: #82c6c0;
+	--color-primary-hover: #a8dad5;
+	--color-primary-light: #1d3634;
+	--color-primary-dark: #5fb3ac;
+
+	/* Accent */
+	--color-accent: #f093c0;
+	--color-accent-hover: #f6b4d3;
+	--color-accent-light: #3e1f2e;
+
+	/* Highlighter */
+	--marker: 150 112 24;
+
+	/* Surface */
+	--color-surface: #24211d;
+	--color-surface-muted: #1c1a17;
+	--color-surface-card: #2a2722;
+	--color-surface-raised: #24211d;
+	--color-surface-border: #46403a;
+	--color-desk: #141210;
+
+	/* Text */
+	--color-text-primary: #f1ebe0;
+	--color-text-secondary: #d0c7b9;
+	--color-text-muted: #aaa194;
+	--color-text-inverted: #1c1a17;
+
+	/* Status */
+	--color-status-success: #74d2a8;
+	--color-status-warning: #f0b264;
+	--color-status-error: #f28d84;
+
+	--chart-empty: #35312b;
+	--chart-grid: #46403a;
+	--chart-line: #82c6c0;
+	--chart-seq-1: #2f6b67;
+	--chart-seq-2: #4b9690;
+	--chart-seq-3: #82c6c0;
+	--chart-seq-4: #cbe9e5;
+	--chart-below-2: #e98a3d;
+	--chart-below-1: #7a4a22;
+	--chart-neutral: #7d766a;
+	--chart-dot: #cfc8bb;
+	--chart-above-1: #255a57;
+	--chart-above-2: #5fb3ac;
+
+	--sketch-ink-opacity: 0.9;
+}
+
+body {
+	margin: 0;
+	color: var(--color-text-primary);
+	background-color: var(--color-surface-muted);
+	background-image: var(--paper-grain);
+	background-size: var(--paper-grain-size);
+	font-variation-settings: "HEXP" var(--font-width, 0);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+/*
+  Paper surfaces keep the sketchbook's tooth: the grain is a blank stretch of
+  the drawings' paper, so cards read as sheets of the same pad.
+*/
+.bg-surface,
+.bg-surface-card,
+.bg-surface-bubble,
+.bg-surface-muted {
+	background-image: var(--paper-grain);
+	background-size: var(--paper-grain-size);
+}
+
+/*
+  Ribbons cut from the balloon's gores (assets/sketch/band-*.webp): the
+  "+ - x =" band, the numbers band and the shapes band. Each tiles along
+  its length; set the thickness with a height (or width for -v).
+*/
+.sketch-ribbon {
+	background-repeat: repeat-x;
+	background-size: auto 100%;
+	opacity: var(--sketch-ink-opacity);
+}
+.sketch-ribbon-v {
+	background-repeat: repeat-y;
+	background-size: 100% auto;
+	opacity: var(--sketch-ink-opacity);
+}
+.sketch-ribbon.ribbon-ops {
+	background-image: url("../assets/sketch/band-ops.webp");
+}
+.sketch-ribbon.ribbon-numbers {
+	background-image: url("../assets/sketch/band-numbers.webp");
+}
+.sketch-ribbon.ribbon-shapes {
+	background-image: url("../assets/sketch/band-shapes.webp");
+}
+.sketch-ribbon-v.ribbon-ops {
+	background-image: url("../assets/sketch/band-ops-v.webp");
+}
+.sketch-ribbon-v.ribbon-numbers {
+	background-image: url("../assets/sketch/band-numbers-v.webp");
+}
+.sketch-ribbon-v.ribbon-shapes {
+	background-image: url("../assets/sketch/band-shapes-v.webp");
+}
+
+/* The sketchbook's spiral binding, photographed with the tree drawing. */
+.sketch-spiral-h {
+	background:
+		url("../assets/sketch/spiral-h.webp") repeat-x left center / auto 100%;
+}
+.sketch-spiral-v {
+	background:
+		url("../assets/sketch/spiral-v.webp") repeat-y center top / 100% auto;
+}
+.dark .sketch-spiral-h,
+.dark .sketch-spiral-v {
+	/* Graphite wire on a dark page: invert to a pale wire. */
+	filter: invert(0.85);
+	opacity: 0.6;
+}
+
+/*
+  The sketchbook itself: the pages end in a bottom edge with a few more
+  sheets of the pad peeking out under it and a soft shadow on the desk.
+*/
+.sketch-notebook {
+	border-end-start-radius: 0.5rem;
+	border-end-end-radius: 0.5rem;
+	box-shadow:
+		0 3px 0 -1px var(--color-surface-muted),
+		0 4px 0 -1px var(--color-surface-border),
+		0 7px 0 -3px var(--color-surface-muted),
+		0 8px 0 -3px var(--color-surface-border),
+		0 11px 0 -5px var(--color-surface-muted),
+		0 12px 0 -5px var(--color-surface-border),
+		0 22px 28px -16px rgb(43 39 35 / 0.45);
+}
+.dark .sketch-notebook {
+	box-shadow:
+		0 3px 0 -1px var(--color-surface-muted),
+		0 4px 0 -1px var(--color-surface-border),
+		0 7px 0 -3px var(--color-surface-muted),
+		0 8px 0 -3px var(--color-surface-border),
+		0 11px 0 -5px var(--color-surface-muted),
+		0 12px 0 -5px var(--color-surface-border),
+		0 22px 28px -14px rgb(0 0 0 / 0.7);
+}
+
+/*
+  A page title underlined with a short ribbon of the balloon's numbers band,
+  the way a heading gets a coloured-pencil underline in a notebook.
+*/
+.sketch-title {
+	position: relative;
+	padding-bottom: 0.75rem;
+}
+.sketch-title::after {
+	content: "";
+	position: absolute;
+	inset-inline-start: 0;
+	bottom: 0;
+	width: min(12rem, 60%);
+	height: 0.75rem;
+	background:
+		url("../assets/sketch/band-numbers.webp") repeat-x left center / auto 100%;
+	opacity: var(--sketch-ink-opacity);
+	border-radius: 2px;
+}
+
+/*
+  On the dark page the ribbons are the same strokes with their lightness
+  lifted (the *-dark files): same hues, but light enough to read, as if
+  drawn straight onto the dark page.
+*/
+.dark .sketch-ribbon.ribbon-ops {
+	background-image: url("../assets/sketch/band-ops-dark.webp");
+}
+.dark .sketch-ribbon.ribbon-numbers {
+	background-image: url("../assets/sketch/band-numbers-dark.webp");
+}
+.dark .sketch-ribbon.ribbon-shapes {
+	background-image: url("../assets/sketch/band-shapes-dark.webp");
+}
+.dark .sketch-ribbon-v.ribbon-ops {
+	background-image: url("../assets/sketch/band-ops-v-dark.webp");
+}
+.dark .sketch-ribbon-v.ribbon-numbers {
+	background-image: url("../assets/sketch/band-numbers-v-dark.webp");
+}
+.dark .sketch-ribbon-v.ribbon-shapes {
+	background-image: url("../assets/sketch/band-shapes-v-dark.webp");
+}
+.dark .sketch-title::after {
+	background-image: url("../assets/sketch/band-numbers-dark.webp");
+}
+
+/*
+  The same ribbon drawn under one word, the whole width of it, for the
+  word a sentence leans on (the home tagline's "your").
+*/
+.sketch-underline {
+	position: relative;
+	white-space: nowrap;
+}
+.sketch-underline::after {
+	content: "";
+	position: absolute;
+	inset-inline: -0.05em;
+	bottom: -0.16em;
+	height: 0.2em;
+	background:
+		url("../assets/sketch/band-numbers.webp") repeat-x left center / auto 100%;
+	opacity: var(--sketch-ink-opacity);
+	border-radius: 2px;
+	pointer-events: none;
+}
+.dark .sketch-underline::after {
+	background-image: url("../assets/sketch/band-numbers-dark.webp");
+}
+
+/* Hand-drawn icons are masks, filled with the text colour (bg-current). */
+.sketch-icon {
+	display: inline-block;
+	mask-repeat: no-repeat;
+	mask-position: center;
+	mask-size: contain;
+	-webkit-mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	-webkit-mask-size: contain;
+}
+
+/*
+  The sidebar's balloon drifts; still for those who ask for less motion.
+  --drift-rise sets how far it lifts, to suit the size it is drawn at, and
+  --drift-tilt how far it rocks (less for the Home balloon on its tether).
+*/
+@keyframes sketch-drift {
+	0%,
+	100% {
+		transform: translateY(0) rotate(calc(-1 * var(--drift-tilt, 1deg)));
+	}
+	50% {
+		transform: translateY(var(--drift-rise, -10px))
+			rotate(var(--drift-tilt, 1deg));
+	}
+}
+.sketch-drift {
+	animation: sketch-drift 7s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+	.sketch-drift {
+		animation: none;
+	}
+}
+
+/*
+  The light-page drawings keep a margin of their own white-balanced paper,
+  which multiplies away so the pencil sits on the page's own grain. The
+  dark-page drawings (*-dark files, see SketchArt) are strokes only.
+*/
+.sketch-sticker {
+	mix-blend-mode: multiply;
+}
+
+/*
+  A marker-pen highlight: ends that fade unevenly, a band a little lower
+  than the text's middle, and every wrapped line highlighted on its own.
+*/
+.marker {
+	color: inherit;
+	background-color: transparent;
+	background-image: linear-gradient(
+		100deg,
+		rgb(var(--marker) / 0) 0.15em,
+		rgb(var(--marker) / 0.8) 0.55em,
+		rgb(var(--marker) / 0.55) 55%,
+		rgb(var(--marker) / 0.75) calc(100% - 0.7em),
+		rgb(var(--marker) / 0) 100%
+	);
+	background-size: 100% 80%;
+	background-position: 0 75%;
+	background-repeat: no-repeat;
+	border-radius: 0.8em 0.3em 0.9em 0.25em;
+	padding: 0 0.3em;
+	margin: 0 -0.2em;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}

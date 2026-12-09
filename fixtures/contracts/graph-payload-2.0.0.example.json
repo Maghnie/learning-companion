@@ -1,0 +1,416 @@
+{
+  "schema_version": "2.0.0",
+  "generated_at": "2026-10-14T00:00:00.000Z",
+  "nodes": [
+    {
+      "id": "User:example-pseudonym-token",
+      "type": "User",
+      "properties": {}
+    },
+    {
+      "id": "Course:2928",
+      "type": "Course",
+      "properties": {
+        "course_info_id": 2928,
+        "course_version_id": 41,
+        "slug": "trigonometric-functions",
+        "name": "Trigonometry",
+        "slug_source": "recommendation"
+      }
+    },
+    {
+      "id": "Course:1193",
+      "type": "Course",
+      "properties": {
+        "course_info_id": 1193,
+        "course_version_id": 7,
+        "slug": "foundation-puzzles-long-set",
+        "name": "Math Puzzles",
+        "slug_source": "started_ts_match"
+      }
+    },
+    {
+      "id": "Course:113",
+      "type": "Course",
+      "properties": {
+        "course_info_id": 113,
+        "course_version_id": 3
+      }
+    },
+    {
+      "id": "Chapter:trigonometric-functions/periodic-functions",
+      "type": "Chapter",
+      "properties": {
+        "course_slug": "trigonometric-functions",
+        "chapter_slug": "periodic-functions",
+        "title": "Periodic Functions",
+        "is_default_chapter": false
+      }
+    },
+    {
+      "id": "Chapter:trigonometric-functions/chapter-1",
+      "type": "Chapter",
+      "properties": {
+        "course_slug": "trigonometric-functions",
+        "chapter_slug": "chapter-1",
+        "title": "Chapter 1",
+        "is_default_chapter": false
+      }
+    },
+    {
+      "id": "Chapter:foundation-puzzles-long-set/none",
+      "type": "Chapter",
+      "properties": {
+        "course_slug": "foundation-puzzles-long-set",
+        "chapter_slug": "none",
+        "title": "General",
+        "is_default_chapter": true
+      }
+    },
+    {
+      "id": "Chapter:quantum-computing/qubits",
+      "type": "Chapter",
+      "properties": {
+        "course_slug": "quantum-computing",
+        "chapter_slug": "qubits",
+        "title": "Qubits",
+        "is_default_chapter": false
+      }
+    },
+    {
+      "id": "Lesson:37249",
+      "type": "Lesson",
+      "properties": {
+        "lesson_info_id": 37249,
+        "lesson_version_id": 12,
+        "content_slug": "period-and-amplitude",
+        "course_slug": "trigonometric-functions",
+        "chapter_slug": "periodic-functions"
+      }
+    },
+    {
+      "id": "Lesson:37250",
+      "type": "Lesson",
+      "properties": {
+        "lesson_info_id": 37250,
+        "lesson_version_id": 4
+      }
+    },
+    {
+      "id": "PracticeSet:8801",
+      "type": "PracticeSet",
+      "properties": {
+        "practice_set_id": 8801,
+        "content_slug": "logic-grids-practice",
+        "course_slug": "foundation-puzzles-long-set",
+        "chapter_slug": "none"
+      }
+    },
+    {
+      "id": "PracticeSet:8802",
+      "type": "PracticeSet",
+      "properties": {
+        "practice_set_id": 8802
+      }
+    },
+    {
+      "id": "StudentActionEvent:evt-0001",
+      "type": "StudentActionEvent",
+      "properties": {
+        "student_action_id": "evt-0001",
+        "action": "started_course",
+        "course_slug": "foundation-puzzles-long-set",
+        "chapter_slug": "none",
+        "content_slug": null,
+        "content_type": null,
+        "answer_was_correct": null,
+        "created_at": "2026-05-02T08:00:00.120Z",
+        "problem_name": null,
+        "learning_experience": null,
+        "tries_made": null,
+        "course_name": "Math Puzzles"
+      }
+    },
+    {
+      "id": "StudentActionEvent:evt-0002",
+      "type": "StudentActionEvent",
+      "properties": {
+        "student_action_id": "evt-0002",
+        "action": "started_lesson",
+        "course_slug": "trigonometric-functions",
+        "chapter_slug": "periodic-functions",
+        "content_slug": "period-and-amplitude",
+        "content_type": "lesson",
+        "answer_was_correct": null,
+        "created_at": "2026-05-03T09:00:00Z",
+        "problem_name": null,
+        "learning_experience": null,
+        "tries_made": null,
+        "course_name": "Trigonometry"
+      }
+    },
+    {
+      "id": "StudentActionEvent:evt-0003",
+      "type": "StudentActionEvent",
+      "properties": {
+        "student_action_id": "evt-0003",
+        "action": "answered_solvable",
+        "course_slug": "trigonometric-functions",
+        "chapter_slug": "periodic-functions",
+        "content_slug": "period-and-amplitude",
+        "content_type": "lesson",
+        "answer_was_correct": true,
+        "created_at": "2026-05-03T09:02:00Z",
+        "problem_name": "period-of-sine",
+        "learning_experience": null,
+        "tries_made": null,
+        "course_name": "Trigonometry"
+      }
+    },
+    {
+      "id": "StudentActionEvent:evt-0004",
+      "type": "StudentActionEvent",
+      "properties": {
+        "student_action_id": "evt-0004",
+        "action": "answered_solvable",
+        "course_slug": "trigonometric-functions",
+        "chapter_slug": "periodic-functions",
+        "content_slug": "period-and-amplitude",
+        "content_type": "lesson",
+        "answer_was_correct": false,
+        "created_at": "2026-05-03T09:04:00Z",
+        "problem_name": "amplitude-of-cosine",
+        "learning_experience": null,
+        "tries_made": null,
+        "course_name": "Trigonometry"
+      }
+    },
+    {
+      "id": "StudentActionEvent:evt-0005",
+      "type": "StudentActionEvent",
+      "properties": {
+        "student_action_id": "evt-0005",
+        "action": "answered_solvable",
+        "course_slug": "trigonometric-functions",
+        "chapter_slug": "chapter-1",
+        "content_slug": "unit-circle-review",
+        "content_type": "practice",
+        "answer_was_correct": true,
+        "created_at": "2026-05-04T10:00:00Z",
+        "problem_name": "unit-circle-quadrants",
+        "learning_experience": null,
+        "tries_made": null,
+        "course_name": "Trigonometry"
+      }
+    },
+    {
+      "id": "StudentActionEvent:evt-0006",
+      "type": "StudentActionEvent",
+      "properties": {
+        "student_action_id": "evt-0006",
+        "action": "answered_solvable",
+        "course_slug": "foundation-puzzles-long-set",
+        "chapter_slug": "none",
+        "content_slug": "logic-grids-practice",
+        "content_type": "practice",
+        "answer_was_correct": true,
+        "created_at": "2026-05-05T11:00:00Z",
+        "problem_name": "logic-grid-3x3",
+        "learning_experience": null,
+        "tries_made": null,
+        "course_name": "Math Puzzles"
+      }
+    },
+    {
+      "id": "StudentActionEvent:evt-0007",
+      "type": "StudentActionEvent",
+      "properties": {
+        "student_action_id": "evt-0007",
+        "action": "answered_solvable",
+        "course_slug": "quantum-computing",
+        "chapter_slug": "qubits",
+        "content_slug": "what-is-a-qubit",
+        "content_type": "lesson",
+        "answer_was_correct": false,
+        "created_at": "2026-05-06T12:00:00Z",
+        "problem_name": "qubit-superposition",
+        "learning_experience": null,
+        "tries_made": null,
+        "course_name": "Quantum Computing"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "ENROLLED_IN:User:example-pseudonym-token:Course:2928",
+      "type": "ENROLLED_IN",
+      "source": "User:example-pseudonym-token",
+      "target": "Course:2928",
+      "properties": {
+        "percent_complete": 12,
+        "started_ts": "2026-05-03T08:59:00Z",
+        "last_active_ts": "2026-05-04T10:00:00Z"
+      }
+    },
+    {
+      "id": "ENROLLED_IN:User:example-pseudonym-token:Course:1193",
+      "type": "ENROLLED_IN",
+      "source": "User:example-pseudonym-token",
+      "target": "Course:1193",
+      "properties": {
+        "percent_complete": 1,
+        "started_ts": "2026-05-02T08:00:00Z",
+        "last_active_ts": "2026-05-05T11:00:00Z"
+      }
+    },
+    {
+      "id": "ENROLLED_IN:User:example-pseudonym-token:Course:113",
+      "type": "ENROLLED_IN",
+      "source": "User:example-pseudonym-token",
+      "target": "Course:113",
+      "properties": {
+        "percent_complete": 1,
+        "started_ts": "2026-05-06T11:59:00Z",
+        "last_active_ts": "2026-05-06T12:00:00Z"
+      }
+    },
+    {
+      "id": "ATTEMPTED:User:example-pseudonym-token:Lesson:37249",
+      "type": "ATTEMPTED",
+      "source": "User:example-pseudonym-token",
+      "target": "Lesson:37249",
+      "properties": {
+        "blocks_completed": 6,
+        "blocks_total": 6,
+        "started_ts": "2026-05-03T09:00:00Z",
+        "last_active_ts": "2026-05-03T09:20:00Z"
+      }
+    },
+    {
+      "id": "COMPLETED:User:example-pseudonym-token:Lesson:37249",
+      "type": "COMPLETED",
+      "source": "User:example-pseudonym-token",
+      "target": "Lesson:37249",
+      "properties": {
+        "completed_ts": "2026-05-03T09:20:00Z",
+        "node_completed_ts": "2026-05-03T09:20:00Z"
+      }
+    },
+    {
+      "id": "ATTEMPTED:User:example-pseudonym-token:Lesson:37250",
+      "type": "ATTEMPTED",
+      "source": "User:example-pseudonym-token",
+      "target": "Lesson:37250",
+      "properties": {
+        "blocks_completed": 1,
+        "blocks_total": 5,
+        "started_ts": "2026-05-06T12:00:00Z",
+        "last_active_ts": "2026-05-06T12:05:00Z"
+      }
+    },
+    {
+      "id": "PRACTICED:User:example-pseudonym-token:PracticeSet:8801",
+      "type": "PRACTICED",
+      "source": "User:example-pseudonym-token",
+      "target": "PracticeSet:8801",
+      "properties": {
+        "problems_completed": 3,
+        "problems_total": 5,
+        "best_score": 2,
+        "started_ts": "2026-05-05T10:55:00Z",
+        "last_active_ts": "2026-05-05T11:00:00Z"
+      }
+    },
+    {
+      "id": "PRACTICED:User:example-pseudonym-token:PracticeSet:8802",
+      "type": "PRACTICED",
+      "source": "User:example-pseudonym-token",
+      "target": "PracticeSet:8802",
+      "properties": {
+        "problems_completed": 0,
+        "problems_total": 5,
+        "best_score": null,
+        "started_ts": "2026-05-06T13:00:00Z",
+        "last_active_ts": "2026-05-06T13:00:00Z"
+      }
+    },
+    {
+      "id": "ATTEMPTED:User:example-pseudonym-token:StudentActionEvent:evt-0001",
+      "type": "ATTEMPTED",
+      "source": "User:example-pseudonym-token",
+      "target": "StudentActionEvent:evt-0001"
+    },
+    {
+      "id": "ATTEMPTED:User:example-pseudonym-token:StudentActionEvent:evt-0002",
+      "type": "ATTEMPTED",
+      "source": "User:example-pseudonym-token",
+      "target": "StudentActionEvent:evt-0002"
+    },
+    {
+      "id": "ATTEMPTED:User:example-pseudonym-token:StudentActionEvent:evt-0003",
+      "type": "ATTEMPTED",
+      "source": "User:example-pseudonym-token",
+      "target": "StudentActionEvent:evt-0003"
+    },
+    {
+      "id": "ATTEMPTED:User:example-pseudonym-token:StudentActionEvent:evt-0004",
+      "type": "ATTEMPTED",
+      "source": "User:example-pseudonym-token",
+      "target": "StudentActionEvent:evt-0004"
+    },
+    {
+      "id": "ATTEMPTED:User:example-pseudonym-token:StudentActionEvent:evt-0005",
+      "type": "ATTEMPTED",
+      "source": "User:example-pseudonym-token",
+      "target": "StudentActionEvent:evt-0005"
+    },
+    {
+      "id": "ATTEMPTED:User:example-pseudonym-token:StudentActionEvent:evt-0006",
+      "type": "ATTEMPTED",
+      "source": "User:example-pseudonym-token",
+      "target": "StudentActionEvent:evt-0006"
+    },
+    {
+      "id": "ATTEMPTED:User:example-pseudonym-token:StudentActionEvent:evt-0007",
+      "type": "ATTEMPTED",
+      "source": "User:example-pseudonym-token",
+      "target": "StudentActionEvent:evt-0007"
+    },
+    {
+      "id": "PART_OF:Chapter:trigonometric-functions/periodic-functions:Course:2928",
+      "type": "PART_OF",
+      "source": "Chapter:trigonometric-functions/periodic-functions",
+      "target": "Course:2928"
+    },
+    {
+      "id": "PART_OF:Chapter:trigonometric-functions/chapter-1:Course:2928",
+      "type": "PART_OF",
+      "source": "Chapter:trigonometric-functions/chapter-1",
+      "target": "Course:2928"
+    },
+    {
+      "id": "PART_OF:Chapter:foundation-puzzles-long-set/none:Course:1193",
+      "type": "PART_OF",
+      "source": "Chapter:foundation-puzzles-long-set/none",
+      "target": "Course:1193"
+    },
+    {
+      "id": "PART_OF:Lesson:37249:Chapter:trigonometric-functions/periodic-functions",
+      "type": "PART_OF",
+      "source": "Lesson:37249",
+      "target": "Chapter:trigonometric-functions/periodic-functions"
+    },
+    {
+      "id": "PART_OF:PracticeSet:8801:Chapter:foundation-puzzles-long-set/none",
+      "type": "PART_OF",
+      "source": "PracticeSet:8801",
+      "target": "Chapter:foundation-puzzles-long-set/none"
+    }
+  ],
+  "warnings": [
+    "1 course could not be matched to a slug",
+    "1 lesson could not be matched to a chapter",
+    "1 practice set could not be matched to a chapter",
+    "2 answered events could not be matched to a lesson or practice set"
+  ]
+}

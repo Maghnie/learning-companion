@@ -1,0 +1,57 @@
+[
+  {
+    "slug": "periodic-functions",
+    "title": "Periodic Functions",
+    "is_default_chapter": false
+  },
+  {
+    "slug": "trigonometric-functions",
+    "title": "Trigonometric Functions",
+    "is_default_chapter": false
+  },
+  {
+    "slug": "chapter-1",
+    "title": "Chapter 1",
+    "is_default_chapter": false
+  },
+  {
+    "slug": "introduction",
+    "title": "Introduction",
+    "is_default_chapter": false
+  },
+  {
+    "slug": "graphs-of-sine-and-cosine",
+    "title": "Graphs Of Sine And Cosine",
+    "is_default_chapter": false
+  },
+  {
+    "slug": "vectors-in-2d",
+    "title": "Vectors In 2d",
+    "is_default_chapter": false
+  },
+  {
+    "slug": "introduction-98",
+    "title": "Introduction",
+    "is_default_chapter": false
+  },
+  {
+    "slug": "searching-the-world-2",
+    "title": "Searching The World",
+    "is_default_chapter": false
+  },
+  {
+    "slug": "chapter-10",
+    "title": "Chapter 10",
+    "is_default_chapter": false
+  },
+  {
+    "slug": "level-3",
+    "title": "Level 3",
+    "is_default_chapter": false
+  },
+  {
+    "slug": "none",
+    "title": "General",
+    "is_default_chapter": true
+  }
+]

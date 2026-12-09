@@ -1,0 +1,28 @@
+# Real exports, for measuring locally. Never commit one.
+/data/
+
+.env
+.env.*
+
+node_modules/
+dist/
+.vite/
+**/*.tsbuildinfo
+*.log
+
+# Test and report output
+test-results/
+playwright-report/
+reports/
+.stryker-tmp/
+stryker-setup-*.js
+
+# Python (scripts/)
+__pycache__/
+*.py[cod]
+.venv/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store

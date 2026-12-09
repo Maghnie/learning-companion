@@ -1,0 +1,35 @@
+version: 2
+
+# Only major version bumps open PRs. Minor and patch releases are picked up
+# whenever the lockfile is refreshed. These ignore rules apply to version
+# updates only: Dependabot security updates still open PRs for vulnerable
+# packages at any update type.
+
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "fix(deps)"
+      prefix-development: "chore(deps)"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-minor", "version-update:semver-patch"]
+
+  # Keeps the action versions pinned in .github/workflows current.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    commit-message:
+      prefix: "ci"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-minor", "version-update:semver-patch"]
+    groups:
+      github-actions:
+        patterns: ["*"]

@@ -1,0 +1,52 @@
+name: Security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: ["**"]
+  schedule:
+    # New advisories land without any code change — re-audit weekly,
+    # Mondays at 05:00 UTC.
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  security:
+    # One job for both scans: Actions bills each job rounded up to a whole
+    # minute, and each scan takes seconds.
+    name: Dependency Audit & Secret Scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # The Gitleaks action lists the PR's commits through the API to pick
+    # its scan range.
+    permissions:
+      contents: read
+      pull-requests: read
+
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v7
+        with:
+          # Full history, so a secret committed and later deleted is still caught.
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      # Reads package-lock.json only — no install needed.
+      - name: Audit (npm audit)
+        run: npm audit --audit-level=high
+
+      # Runs even when the audit fails, so both results are reported.
+      - name: Scan (gitleaks)
+        if: ${{ !cancelled() }}
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

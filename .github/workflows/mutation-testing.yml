@@ -1,0 +1,71 @@
+name: Mutation Testing
+
+# Too slow for every PR (it reruns the tests once per mutant), so weekly and
+# on demand, over the modules where a silent regression does the most harm:
+# the scrubber and the analytics (`mutate` in stryker.config.json). Fails
+# below `thresholds.break`; the reports are uploaded either way.
+
+on:
+  schedule:
+    # Sundays at 03:00 UTC.
+    - cron: "0 3 * * 0"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  stryker:
+    name: Stryker (scrubber + analytics)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: "npm"
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Mutation test (Stryker)
+        run: npm run test:mutation
+
+      - name: Write job summary
+        if: always() && hashFiles('reports/mutation/mutation.json') != ''
+        run: |
+          {
+            echo "## Mutation scores"
+            echo
+            node scripts/mutation-summary.mjs reports/mutation/mutation.json
+            echo
+            echo "Every mutant, killed or surviving, is in the \`mutation-report.html\` artifact below."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # Stryker's HTML report is one self-contained file. Uploaded unzipped,
+      # it opens straight in the browser from the run's Artifacts list.
+      - name: Upload HTML report
+        if: always() && hashFiles('reports/mutation/mutation-report.html') != ''
+        uses: actions/upload-artifact@v7
+        with:
+          path: reports/mutation/mutation-report.html
+          archive: false
+          retention-days: 30
+
+      - name: Upload JSON report
+        if: always() && hashFiles('reports/mutation/mutation.json') != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: mutation-report-json
+          path: reports/mutation/mutation.json
+          retention-days: 30

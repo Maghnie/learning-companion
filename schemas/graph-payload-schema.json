@@ -1,0 +1,72 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://learning-companion.local/schemas/graph-payload-schema.json",
+  "title": "GraphPayload",
+  "description": "Node/edge payload produced by src/scrubber/toGraph.ts and read by the in-browser analytics (src/data/analytics/).",
+  "type": "object",
+  "required": ["schema_version", "generated_at", "nodes", "edges"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "2.0.0" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "nodes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/GraphNode" }
+    },
+    "edges": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/GraphEdge" }
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "$defs": {
+    "NodeType": {
+      "enum": [
+        "User",
+        "Course",
+        "Lesson",
+        "PracticeSet",
+        "Chapter",
+        "StudentActionEvent"
+      ]
+    },
+    "EdgeType": {
+      "enum": [
+        "ENROLLED_IN",
+        "COMPLETED",
+        "ATTEMPTED",
+        "PRACTICED",
+        "PART_OF"
+      ]
+    },
+    "NodeProperties": {
+      "type": "object",
+      "additionalProperties": { "type": ["string", "number", "boolean", "null"] }
+    },
+    "GraphNode": {
+      "type": "object",
+      "required": ["id", "type", "properties"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": { "$ref": "#/$defs/NodeType" },
+        "properties": { "$ref": "#/$defs/NodeProperties" }
+      }
+    },
+    "GraphEdge": {
+      "type": "object",
+      "required": ["id", "type", "source", "target"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": { "$ref": "#/$defs/EdgeType" },
+        "source": { "type": "string", "minLength": 1 },
+        "target": { "type": "string", "minLength": 1 },
+        "properties": { "$ref": "#/$defs/NodeProperties" }
+      }
+    }
+  }
+}

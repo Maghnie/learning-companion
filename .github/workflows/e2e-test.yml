@@ -1,0 +1,105 @@
+name: Critical-Path E2E Test
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "LICENSE"
+      - "README.md"
+  pull_request:
+    branches: ["**"]
+    paths-ignore:
+      - "docs/**"
+      - "LICENSE"
+      - "README.md"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  e2e-test:
+    name: Playwright Critical-Path E2E
+    runs-on: ubuntu-latest
+    # Hard cap on billed minutes: a healthy run takes about 2.
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: "npm"
+          cache-dependency-path: package-lock.json
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      # The browser comes from Playwright's CDN; its OS packages come from the
+      # Ubuntu apt mirrors. The runner image already ships the libraries
+      # Chromium needs, so apt is only touched when Chromium cannot start.
+      - name: Read Playwright version
+        id: playwright
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}-chromium
+
+      - name: Install Playwright Chromium browser
+        run: npx playwright install chromium
+
+      - name: Check Chromium starts
+        id: chromium
+        run: |
+          if node -e "require('@playwright/test').chromium.launch().then(b => b.close())"; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Chromium cannot start yet; system packages are needed."
+          fi
+
+      # Before spending minutes on apt, check the mirrors answer within 10s.
+      # During an Ubuntu outage apt does not fail fast: it waits ~20s per
+      # mirror, per file, and can hang for many minutes.
+      - name: Check Ubuntu apt mirrors are reachable
+        if: steps.chromium.outputs.ready != 'true'
+        run: |
+          codename=$(. /etc/os-release && echo "$VERSION_CODENAME")
+          hosts=$({ grep -ohE 'https?://[^/ ]+' /etc/apt/apt-mirrors.txt; grep -hE '^URIs:' /etc/apt/sources.list.d/*.sources | grep -ohE 'https?://[^/ ]+'; echo http://archive.ubuntu.com; } 2>/dev/null | sort -u)
+          for host in $hosts; do
+            if curl -fsS --max-time 10 -o /dev/null "$host/ubuntu/dists/$codename/InRelease"; then
+              echo "Mirror reachable: $host"
+              exit 0
+            fi
+            echo "Mirror unreachable: $host"
+          done
+          echo "::error title=Ubuntu apt mirrors unreachable::No apt mirror answered, so Playwright's system packages cannot be installed. This is an Ubuntu/Canonical outage (see https://status.canonical.com), not a test failure. Re-run the job once the mirrors are back."
+          exit 1
+
+      - name: Install Playwright system dependencies
+        if: steps.chromium.outputs.ready != 'true'
+        timeout-minutes: 5
+        run: npx playwright install-deps chromium
+
+      - name: Run Playwright E2E Suite
+        run: npm run test:e2e
+
+      # On a failure, test-results/ holds each failed test's error context.
+      - name: Upload test results
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-test-results
+          path: test-results/
+          retention-days: 14

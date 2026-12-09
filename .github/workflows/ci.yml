@@ -1,0 +1,79 @@
+name: CI
+
+# Lint, type-check + build, and unit tests with coverage, in one job:
+# Actions bills each job rounded up to a whole minute, and each repeats
+# `npm ci`. A failing step does not stop the ones after it, so every check
+# reports. Coverage fails below `test.coverage.thresholds` in vite.config.ts.
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "LICENSE"
+      - "README.md"
+  pull_request:
+    branches: ["**"]
+    paths-ignore:
+      - "docs/**"
+      - "LICENSE"
+      - "README.md"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: Check, Build & Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: "npm"
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        id: install
+        run: npm ci
+
+      - name: Check (biome)
+        run: npm run check
+
+      - name: Type-check + build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run build
+
+      - name: Test with coverage (vitest)
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run test:coverage
+
+      - name: Write coverage summary
+        if: ${{ !cancelled() && hashFiles('reports/coverage/coverage-summary.json') != '' }}
+        run: |
+          {
+            echo "## Test coverage"
+            echo
+            node scripts/coverage-summary.mjs reports/coverage/coverage-summary.json
+            echo
+            echo "Per-file coverage is in the \`coverage-report\` artifact below (open \`index.html\`)."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload coverage report
+        if: ${{ !cancelled() && hashFiles('reports/coverage/index.html') != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-report
+          path: reports/coverage/
+          retention-days: 30
