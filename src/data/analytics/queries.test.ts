@@ -242,11 +242,11 @@ describe("first-try accuracy", () => {
 
 	it("counts a problem once, by its first answer, however often it is retried", () => {
 		const history = new History();
-		const key = "trigonometry/radians";
-		addProblem(history, key, "right-away", [true]);
-		addProblem(history, key, "solved-later", [false, false, true]);
-		addProblem(history, key, "never-solved", [false, false]);
-		addProblem(history, key, "right-then-wrong", [true, false]);
+		const chapter = "trigonometry/radians";
+		addProblem(history, chapter, "right-away", [true]);
+		addProblem(history, chapter, "solved-later", [false, false, true]);
+		addProblem(history, chapter, "never-solved", [false, false]);
+		addProblem(history, chapter, "right-then-wrong", [true, false]);
 		const [radians] = aggregateChapters(history.buildIndex()).filter(
 			(a) => a.chapter.chapterSlug === "radians",
 		);
@@ -275,9 +275,9 @@ describe("first-try accuracy", () => {
 
 	it("keeps the time of the latest answer, a retry included", () => {
 		const history = new History();
-		const key = "trigonometry/radians";
-		addProblem(history, key, "p", [false], 7);
-		addProblem(history, key, "p", [true], 9);
+		const chapter = "trigonometry/radians";
+		addProblem(history, chapter, "p", [false], 7);
+		addProblem(history, chapter, "p", [true], 9);
 		const [radians] = aggregateChapters(history.buildIndex()).filter(
 			(a) => a.chapter.chapterSlug === "radians",
 		);
