@@ -4,6 +4,12 @@
 
 A tool to complement online microlearning platforms and support learner reflection. Currently supporting data exports from brilliant.org (unaffiliated).
 
+<a href="https://learn.maghnie.com">
+  <img src="docs/screenshots/learning-companion-charts-1.PNG" width="720"
+       alt="A screenshot showing the dashboard. It's a heatmap calendar aiming to answer the question 'Do I do better on some days than others?', where the color of each box, i.e. day, is correlated with the average score achieved on that day.">
+</a>
+
+
 **→ Read** about my development process: 
 
 > https://maghnie.com/blog/browser-only-brilliant-data-analyzer.html 
