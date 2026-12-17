@@ -4,7 +4,13 @@
 
 A tool to complement online microlearning platforms and support learner reflection. Currently supporting data exports from brilliant.org (unaffiliated).
 
-**Use the tool at https://learn.maghnie.com**
+**→ Read** about my development process: 
+
+> https://maghnie.com/blog/browser-only-brilliant-data-analyzer.html 
+
+**→ Use** the tool: 
+
+> https://learn.maghnie.com
 
 ## Questions addressed by the tool
 
